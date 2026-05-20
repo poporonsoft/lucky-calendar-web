@@ -11,10 +11,19 @@
 
 const STORAGE_KEY = 'kaiun_calendar_v1';
 
-/** 今日の日付文字列（YYYY-MM-DD） */
+/** テスト用の日付オフセット（日数） */
+let debugDayOffset = 0;
+
+/** 今日の日付文字列（YYYY-MM-DD）。デバッグ時はオフセット分だけ進む */
 function getTodayStr() {
   const d = new Date();
+  d.setDate(d.getDate() + debugDayOffset);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+/** 日付文字列をフォーマットするヘルパー */
+function formatDateStr(date) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
 /** 今日の開運メッセージ一覧 */
@@ -140,6 +149,13 @@ let appData = null;
 let calYear = new Date().getFullYear();
 let calMonth = new Date().getMonth();
 
+/** デバッグ用：仮想日付の表示 */
+function getDebugDateDisplay() {
+  const d = new Date();
+  d.setDate(d.getDate() + debugDayOffset);
+  return `${d.getMonth() + 1}/${d.getDate()}`;
+}
+
 // ===================================
 // 初期化
 // ===================================
@@ -211,7 +227,8 @@ function renderAll() {
 function renderGenerationBadge(day) {
   const badge = document.getElementById('generation-badge');
   if (badge) {
-    badge.textContent = `第${appData.generation}世代 ${day}/100日目`;
+    const debugLabel = debugDayOffset > 0 ? ` (仮想: ${getDebugDateDisplay()})` : '';
+    badge.textContent = `第${appData.generation}世代 ${day}/100日目${debugLabel}`;
   }
 }
 
@@ -279,7 +296,7 @@ function renderActionList() {
         ${isChecked ? '✓' : ''}
       </button>
       <span class="action-label">${action.label}</span>
-      <span class="action-category-tag" style="background:${catColor.color}">${action.category}</span>
+      <span class="action-category-tag" style="color:${catColor.color}">${action.category}</span>
     `;
 
     list.appendChild(li);
@@ -691,6 +708,29 @@ function bindEvents() {
   // 設定ボタン
   document.getElementById('settings-btn')?.addEventListener('click', openSettingsModal);
   document.getElementById('settings-close-btn')?.addEventListener('click', closeSettingsModal);
+
+  // テスト用：日付送りボタン
+  document.getElementById('debug-day-btn')?.addEventListener('click', () => {
+    // 仮想日付を1日進める
+    debugDayOffset++;
+
+    // 進めた仮想日付でカレンダー表示月も自動追従
+    const virtualDate = new Date();
+    virtualDate.setDate(virtualDate.getDate() + debugDayOffset);
+    calYear = virtualDate.getFullYear();
+    calMonth = virtualDate.getMonth();
+    appData.calendarYear = calYear;
+    appData.calendarMonth = calMonth;
+
+    // 新しい仮想「今日」のログイン処理（実際と同じ動作をシミュレート）
+    handleDailyLogin();
+
+    saveData(appData);
+    renderAll();
+
+    // 成長のエフェクト
+    launchCheckEffect();
+  });
 
   // アクション追加ボタン
   document.getElementById('add-action-btn')?.addEventListener('click', openAddActionModal);
