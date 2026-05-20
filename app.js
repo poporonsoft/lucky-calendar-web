@@ -123,6 +123,10 @@ function loadData() {
 
 /** 保存データを書き込む */
 function saveData(data) {
+  // デバッグ（仮想日付）進行中は、カレンダーデータを汚さないように保存をスキップする
+  if (debugDayOffset > 0) {
+    return;
+  }
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   } catch (e) {
@@ -725,7 +729,6 @@ function bindEvents() {
     // 新しい仮想「今日」のログイン処理（実際と同じ動作をシミュレート）
     handleDailyLogin();
 
-    saveData(appData);
     renderAll();
 
     // 成長のエフェクト
