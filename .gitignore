@@ -1,0 +1,93 @@
+# ----------------------------------------
+# Flutter/Dart/Pub 関連
+# ----------------------------------------
+
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+**/build/
+**/doc/api/
+**/ios/Flutter/.last_build_id
+
+# ----------------------------------------
+# macOS 関連（隠しファイル）
+# ----------------------------------------
+
+.DS_Store
+
+# ----------------------------------------
+# VSCode 関連
+# ----------------------------------------
+
+.vscode/
+
+# ----------------------------------------
+# Android Studio / IntelliJ 関連
+# ----------------------------------------
+
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# Android build outputs
+/android/app/debug/
+/android/app/profile/
+/android/app/release/
+
+# Gradle
+.gradle
+**/gradle-wrapper.properties
+
+# ----------------------------------------
+# iOS 関連
+# ----------------------------------------
+
+ios/Pods/
+ios/.symlinks/
+/ios/Flutter/Flutter.framework
+/ios/Flutter/Flutter.podspec
+/ios/Flutter/App.framework
+/ios/.generated/
+
+# Xcode
+*.xcworkspace
+*.xcuserstate
+*.xcuserdatad
+*.xcscmblueprint
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/xcshareddata/
+DerivedData/
+
+# ----------------------------------------
+# シンボル化 / 難読化関連
+# ----------------------------------------
+
+app.*.symbols
+app.*.map.json
+
+# ----------------------------------------
+# その他不要ファイル
+# ----------------------------------------
+
+*.log
+*.tmp
+*.swp
+*.lock
+*.bak
+
+# ----------------------------------------
+# Firebase / その他ツールによる生成物（必要に応じて）
+# ----------------------------------------
+
+#firebase_app_id_file.json
+#google-services.json
+#GoogleService-Info.plist
+
+implementation_plan.md
+task.md
