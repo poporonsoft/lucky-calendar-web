@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>開運カレンダー 〜幸せの花を咲かせよう〜</title>
+  <meta name="description" content="毎日アプリを開くことで開運アクションを思い出し、コスモス風の花を100日間育てて運気アップを目指すWebカレンダーアプリです。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- キラキラ・ハートのエフェクトコンテナ -->
+  <div id="particles-container" aria-hidden="true"></div>
+
+  <!-- メインラッパー -->
+  <div class="app-wrapper">
+
+    <!-- ヘッダー -->
+    <header class="app-header">
+      <div class="header-left">
+        <h1 class="app-title">
+          <span class="title-icon">🌸</span>
+          開運カレンダー
+          <span class="title-sub">〜幸せの花を咲かせよう〜</span>
+        </h1>
+      </div>
+      <div class="header-right">
+        <div class="generation-badge" id="generation-badge">第1世代 1/100日目</div>
+        <button class="icon-btn" id="settings-btn" aria-label="設定を開く" title="設定">⚙️</button>
+      </div>
+    </header>
+
+    <!-- メインコンテンツ（左右2カラム） -->
+    <main class="main-content">
+
+      <!-- 左カード：お花エリア -->
+      <section class="card flower-card" aria-label="お花の成長">
+        <!-- お花のSVG描画エリア -->
+        <div class="flower-container" id="flower-container">
+          <svg id="flower-svg" viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg" aria-label="成長中のコスモス風のお花">
+            <!-- flower.js が描画を担当 -->
+          </svg>
+        </div>
+
+        <!-- 進捗バー -->
+        <div class="progress-area">
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+          <p class="progress-text" id="progress-text">1日目 / 100日目</p>
+        </div>
+
+        <!-- 今日の開運メッセージ -->
+        <div class="daily-message-card" id="daily-message-card">
+          <p class="daily-message-label">✨ 今日の開運メッセージ</p>
+          <p class="daily-message-text" id="daily-message-text">読み込み中...</p>
+        </div>
+      </section>
+
+      <!-- 右カード：チェックリスト＆カレンダー -->
+      <section class="card right-card" aria-label="開運チェックリストとカレンダー">
+
+        <!-- チェックリスト -->
+        <div class="checklist-area">
+          <div class="checklist-header">
+            <h2 class="section-title">🌿 今日の開運アクション</h2>
+            <button class="add-action-btn" id="add-action-btn" aria-label="アクションを追加">
+              <span>＋ 追加</span>
+            </button>
+          </div>
+          <ul class="action-list" id="action-list" role="list">
+            <!-- app.js が動的に生成 -->
+          </ul>
+        </div>
+
+        <!-- ミニカレンダー -->
+        <div class="calendar-area">
+          <div class="calendar-nav">
+            <button class="cal-nav-btn" id="prev-month-btn" aria-label="前の月">‹</button>
+            <h2 class="calendar-title" id="calendar-title">2026年5月</h2>
+            <button class="cal-nav-btn" id="next-month-btn" aria-label="次の月">›</button>
+          </div>
+          <div class="calendar-grid" id="calendar-grid" role="grid">
+            <!-- app.js が動的に生成 -->
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- 設定モーダル -->
+  <div class="modal-overlay" id="settings-modal" role="dialog" aria-modal="true" aria-label="設定" hidden>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">⚙️ 設定</h2>
+        <button class="modal-close-btn" id="settings-close-btn" aria-label="設定を閉じる">✕</button>
+      </div>
+      <div class="modal-body">
+
+        <div class="settings-section">
+          <h3 class="settings-section-title">🌱 お花のリセット</h3>
+          <p class="settings-description">現在育てているお花をリセットして、最初から育て直します。<br>（カレンダーの記録もリセットされます）</p>
+          <button class="danger-btn" id="reset-btn">🔄 お花をリセットする</button>
+        </div>
+
+        <div class="settings-section">
+          <h3 class="settings-section-title">🗒️ アクションの管理</h3>
+          <p class="settings-description">非表示にしたいアクションのチェックを外してください。</p>
+          <ul class="settings-action-list" id="settings-action-list">
+            <!-- app.js が動的に生成 -->
+          </ul>
+        </div>
+
+        <div class="settings-section">
+          <h3 class="settings-section-title">📊 育成記録</h3>
+          <div class="stats-grid" id="stats-grid">
+            <!-- app.js が動的に生成 -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- アクション追加モーダル -->
+  <div class="modal-overlay" id="add-action-modal" role="dialog" aria-modal="true" aria-label="アクションを追加" hidden>
+    <div class="modal-content modal-small">
+      <div class="modal-header">
+        <h2 class="modal-title">✏️ 開運アクションを追加</h2>
+        <button class="modal-close-btn" id="add-action-close-btn" aria-label="閉じる">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="new-action-text">アクション内容</label>
+          <input class="form-input" type="text" id="new-action-text" placeholder="例：水を飲む" maxlength="30" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="new-action-category">カテゴリ</label>
+          <select class="form-select" id="new-action-category">
+            <option value="マイアクション">マイアクション</option>
+            <option value="御魂磨き">御魂磨き</option>
+            <option value="セロトニン">セロトニン</option>
+            <option value="健康">健康</option>
+            <option value="自律神経">自律神経</option>
+            <option value="人生">人生</option>
+            <option value="心">心</option>
+            <option value="生活">生活</option>
+            <option value="マインド">マインド</option>
+          </select>
+        </div>
+        <button class="primary-btn" id="save-action-btn">追加する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 開花お祝いモーダル -->
+  <div class="modal-overlay bloom-modal-overlay" id="bloom-modal" role="dialog" aria-modal="true" aria-label="開花おめでとう" hidden>
+    <div class="modal-content bloom-modal-content">
+      <div class="bloom-emoji" id="bloom-emoji">🌸</div>
+      <h2 class="bloom-title">おめでとうございます！</h2>
+      <p class="bloom-subtitle" id="bloom-subtitle">〇〇色の幸せコスモスが咲きました！</p>
+      <p class="bloom-message">100日間、毎日丁寧に育ててくれてありがとう。<br>あなたの努力と優しさが、この花を咲かせました。<br>きっと幸せがやってきますよ 🌟</p>
+      <button class="primary-btn bloom-next-btn" id="bloom-next-btn">次の世代へ 🌱</button>
+    </div>
+  </div>
+
+  <script src="flower.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
